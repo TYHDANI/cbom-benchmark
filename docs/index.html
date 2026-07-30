@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CBOM Benchmark — cryptographic inventory quality, measured</title>
+<meta name="description" content="A public, reproducible benchmark for cryptographic inventory quality, scored against PCI DSS 12.3.3. Scoring rules published before any tool was run. Maintained by CipherM, which is also measured by it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  /* CipherM design system — tokens mirrored from web/tailwind.config.ts and
+     web/src/app/globals.css so this page and cipherm.io stay visually one thing. */
+  :root{
+    --paper:#ffffff; --ink:#1b0a33; --mist:#f5f0fe;
+    --accent:#7c3aed; --accent-glow:#d946ef;
+    --good:#10b981; --caution:#f59e0b; --warn:#ef4444;
+    --muted:#5b5170;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"IBM Plex Sans",system-ui,sans-serif;
+    color:var(--ink);
+    background:linear-gradient(165deg,#ffffff 0%,#f6edff 46%,#fdebfb 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+  }
+  .wrap{max-width:64rem;margin:0 auto;padding:0 1.5rem}
+  @media(min-width:1024px){.wrap{padding:0 5rem}}
+
+  .border-hard{border:1px solid var(--ink)}
+  .border-b-hard{border-bottom:1px solid var(--ink)}
+  .border-t-hard{border-top:1px solid var(--ink)}
+
+  .eyebrow{
+    font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:700;
+    text-transform:uppercase;letter-spacing:.3em;color:var(--accent);
+    display:block;margin-bottom:1rem;
+  }
+  h1,h2,h3{font-family:"Playfair Display",serif;font-weight:600;line-height:1.15;margin:0}
+  h1{font-size:2.5rem}
+  @media(min-width:768px){h1{font-size:3.25rem}}
+  h2{font-size:1.875rem;margin-bottom:1rem}
+  @media(min-width:768px){h2{font-size:2.25rem}}
+  h3{font-size:1.25rem;margin-bottom:.5rem}
+  p{margin:0 0 1rem}
+  a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+  a:hover{color:var(--accent-glow)}
+  code,.mono{font-family:"IBM Plex Mono",monospace}
+
+  header.hero{padding:5rem 0 4rem;border-bottom:1px solid var(--ink)}
+  .lede{font-size:1.125rem;max-width:44rem;color:#3a2d55}
+
+  section{padding:4rem 0;border-bottom:1px solid var(--ink)}
+  section:last-of-type{border-bottom:0}
+
+  /* the results table */
+  table{width:100%;border-collapse:collapse;font-family:"IBM Plex Mono",monospace;font-size:.8125rem;margin:1.5rem 0}
+  thead th{
+    background:var(--ink);color:#fff;text-align:left;padding:.75rem .85rem;
+    font-size:10px;text-transform:uppercase;letter-spacing:.18em;font-weight:600;
+  }
+  tbody td{border-bottom:1px solid rgba(27,10,51,.15);padding:.85rem;vertical-align:top}
+  tbody tr:last-child td{border-bottom:0}
+  .tool{font-weight:700;white-space:nowrap}
+  .win{color:var(--good);font-weight:700}
+  .lose{color:var(--warn);font-weight:700}
+  .qual{color:var(--muted);font-size:11px;display:block;font-weight:400}
+  .scroller{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+  .callout{border:1px solid var(--ink);background:rgba(217,70,239,.05);padding:1.5rem;margin:2rem 0}
+  .callout .eyebrow{color:var(--accent-glow)}
+  .callout p:last-child{margin-bottom:0}
+
+  .dark{background:var(--ink);color:#ece4fb;border:0}
+  .dark h2{color:#fff}
+  .dark p{color:#c9bce4}
+  .dark a{color:#fff}
+  .dark .eyebrow{color:var(--accent-glow)}
+
+  ul{padding-left:1.1rem;margin:0 0 1rem}
+  li{margin:.4rem 0}
+
+  .grid2{display:grid;grid-template-columns:1fr;gap:1.5rem;margin-top:1.5rem}
+  @media(min-width:768px){.grid2{grid-template-columns:1fr 1fr}}
+  .card{border:1px solid var(--ink);padding:1.5rem;background:rgba(255,255,255,.55)}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    background:linear-gradient(120deg,#7c3aed 0%,#d946ef 100%);
+    color:#fff;padding:.85rem 1.6rem;font-size:.7rem;font-weight:700;
+    letter-spacing:.18em;text-transform:uppercase;text-decoration:none;
+    font-family:"IBM Plex Sans",sans-serif;border:1px solid transparent;
+    transition:filter 120ms ease,transform 120ms ease;
+  }
+  .btn:hover{filter:brightness(1.08);transform:translateY(-1px);color:#fff}
+  .btn-outline{background:none;color:var(--ink);border:1px solid var(--ink)}
+  .btn-outline:hover{background:var(--ink);color:#fff;filter:none}
+  .actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:2rem}
+
+  pre{
+    font-family:"IBM Plex Mono",monospace;font-size:.75rem;background:var(--ink);
+    color:#ece4fb;padding:1.25rem;overflow-x:auto;line-height:1.7;margin:1.25rem 0;
+  }
+  footer{padding:3rem 0;font-size:.8125rem;color:var(--muted)}
+  .note{font-size:.875rem;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Public · reproducible · pre-registered</span>
+    <h1>The CBOM Benchmark</h1>
+    <p class="lede" style="margin-top:1.5rem">
+      Every crypto benchmark we could find measures whether a tool finds cryptographic
+      <em>bugs</em>. None measures whether the <em>inventory</em> it produces is complete —
+      which is what PCI DSS 12.3.3 actually requires. So we built one, published the
+      scoring rules before running anything, and ran our own scanner first.
+    </p>
+    <p class="lede"><strong>It came second.</strong></p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/TYHDANI/cbom-benchmark">Read the methodology</a>
+      <a class="btn btn-outline" href="https://github.com/TYHDANI/cbom-benchmark#running-it">Run it yourself</a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Results · seed corpus v0.1</span>
+    <h2>What the numbers say</h2>
+
+    <div class="scroller">
+    <table>
+      <thead>
+        <tr>
+          <th>Tool</th><th>Recall</th><th>False pos.</th>
+          <th>Algorithm</th><th>Purpose</th><th>Key size</th><th>Mode</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="tool">CipherM<span class="qual">ours · tuned on this corpus</span></td>
+          <td>100%<span class="qual">overfitted</span></td>
+          <td class="lose">2</td>
+          <td>100%</td>
+          <td class="lose">0%</td>
+          <td class="lose">57%</td>
+          <td>100%</td>
+        </tr>
+        <tr>
+          <td class="tool">CBOMkit<span class="qual">free · Apache-2.0 · cold</span></td>
+          <td>90%<span class="qual">never saw the corpus</span></td>
+          <td class="win">0</td>
+          <td>100%</td>
+          <td class="win">11%</td>
+          <td class="win">71%</td>
+          <td>100%</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="callout">
+      <span class="eyebrow">Read this before the recall column</span>
+      <p><strong>CipherM's 100% is overfitted and should not be quoted.</strong> It took four
+      rounds of tuning against this exact corpus. CBOMkit — the free Linux Foundation / PQCA
+      tooling — scored 90% having never seen it, produced zero false positives where CipherM
+      produced two, and beat CipherM on both detail fields.</p>
+      <p>On any honest reading CBOMkit is the stronger tool here, and the one column CipherM
+      leads is the one that doesn't count.</p>
+    </div>
+
+    <p class="note">A held-out corpus drawn from real repositories, which no CipherM rule has
+    been written against, is the prerequisite for a publishable score. It does not exist yet.
+    Until it does, the only defensible number here is the first-run family breakdown below.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">The finding that survives</span>
+    <h2>What the first run established, before any tuning</h2>
+    <p>CipherM was a post-quantum migration scanner being described as a PCI DSS 12.3.3
+    inventory tool. Run cold against the corpus it scored <strong>30% recall</strong>:</p>
+
+    <div class="scroller">
+    <table>
+      <thead><tr><th>Family</th><th>Recall, first run</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td class="tool">Asymmetric</td><td>75%</td><td>What the tool was built for</td></tr>
+        <tr><td class="tool">Symmetric</td><td class="lose">0%</td><td>1 of 142 rules covered symmetric crypto; none detected cipher modes</td></tr>
+        <tr><td class="tool">Hash</td><td class="lose">0%</td><td>Only weak hashes were rules; strong hashes were never inventoried</td></tr>
+        <tr><td class="tool">KDF</td><td class="lose">0%</td><td>No coverage</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>12.3.3 asks for an inventory of <em>all</em> cipher suites and protocols in use. The
+    scanner reported RSA and ECC and silently omitted every AES call. That gap was real, and
+    the benchmark is what surfaced it.</p>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>248 invalid documents</h3>
+        <p class="note">Running a CycloneDX validator over CipherM's output for the first time
+        produced 248 schema violations — every cryptographic component in every document it had
+        ever produced was invalid. A null <code>oid</code>, a forbidden sibling key, and invented
+        enum values. Nobody had ever run a validator over it.</p>
+      </div>
+      <div class="card">
+        <h3>Six false positives, found after the fix</h3>
+        <p class="note">An adversarial review of the 25 new rules found three that matched
+        English prose in docstrings — <code>"Wraps ChaCha20Poly1305 (an AEAD construction)"</code>
+        scored as a call site, because the regex tolerated a space before the paren. Both decoys
+        are now permanent guard fixtures.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <span class="eyebrow">Conflict of interest</span>
+    <h2>We maintain this benchmark and we are measured by it</h2>
+    <p>That conflict cannot be argued away. It can only be constrained, and these are the
+    constraints:</p>
+    <ul>
+      <li>Scoring rules were frozen and published <strong>before</strong> any tool was run.
+        The document is version-controlled and its history is public.</li>
+      <li>CipherM's failures are published in the same table, at the same prominence, as
+        everyone else's — not in an appendix.</li>
+      <li>No CipherM rule may be tuned against the held-out set. Violations are detectable by
+        anyone diffing rule changes against held-out results.</li>
+      <li>Named published results are for <strong>open-source tools only</strong>. Commercial
+        security EULAs commonly forbid publishing benchmark results; this follows OWASP
+        Benchmark's precedent.</li>
+      <li>Findings we cannot resolve are published as <em>unadjudicated</em>, never silently
+        scored as wins or losses.</li>
+    </ul>
+    <p>The corpus, the scoring rules, the raw output of every run and the exact invocation for
+    each tool are all in the repository. If you think a result is wrong, re-run it and show us.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Reproduce it</span>
+    <h2>Run it on your own scanner</h2>
+    <p>Any tool that emits CycloneDX 1.5/1.6 works with the existing adapter — that includes
+    CBOMkit and cryptobom-forge. Other formats need an adapter; the scorer itself never changes
+    to accommodate a tool.</p>
+<pre>git clone https://github.com/TYHDANI/cbom-benchmark
+cd cbom-benchmark
+
+python3 harness/score.py \
+    --ground-truth corpus/ground_truth.yaml \
+    --tool yours=path/to/your.cbom.json</pre>
+    <div class="actions">
+      <a class="btn" href="https://github.com/TYHDANI/cbom-benchmark">Repository</a>
+      <a class="btn btn-outline" href="https://cipherm.io">CipherM</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Maintained by <a href="https://cipherm.io">CipherM</a>, which is also measured by it.
+    Scoring rules frozen 2026-07-30. Seed corpus — not yet a publishable ranking.</p>
+  </div>
+</footer>
+
+</body>
+</html>

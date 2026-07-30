@@ -1,0 +1,153 @@
+# Algorithm name normalisation for the CBOM benchmark.
+#
+# This file is DATA. Tools name the same algorithm differently, and the scorer
+# must not reward or punish naming style. If you think an alias is wrong or
+# missing, open a pull request against this file — that is a cheaper and more
+# honest dispute mechanism than arguing about a score.
+#
+# Matching is case- and punctuation-insensitive, and falls back to longest
+# substring. Ordering within a list does not matter, but SPECIFICITY DOES:
+# "ML-DSA" must never collapse into "DSA". They are the opposite of each other
+# — one is the post-quantum replacement, the other is what it replaces — and
+# conflating them is precisely the defect that made CipherM flag NIST ML-DSA
+# code as quantum-vulnerable classical DSA on 2026-07-29.
+
+algorithms:
+
+  # --- classical asymmetric (quantum-vulnerable) ---
+  RSA:
+    - rsa
+    - rsaencryption
+    - rsassa
+    - rsa-pss
+    - rsaes-oaep
+    - generateKeyPair rsa
+    # Composite hash-and-sign names. The SIGNING algorithm is RSA; the hash is a
+    # separate asset with its own ground-truth entry. These aliases are longer
+    # than the bare "sha256" alias, so longest-substring resolution sends
+    # "SHA256withRSA" to RSA rather than to SHA-256 — which is what an assessor
+    # means when they ask which signature algorithm is in use.
+    - sha1withrsa
+    - sha224withrsa
+    - sha256withrsa
+    - sha384withrsa
+    - sha512withrsa
+    - md5withrsa
+    - sha256withrsaandmgf1
+
+  ECDSA:
+    - ecdsa
+    - ec-dsa
+    - ellipticcurvedsa
+    - sha256withecdsa
+    - sha384withecdsa
+    - sha512withecdsa
+
+  ECDH:
+    - ecdh
+    - ecdhe
+    - ellipticcurvediffiehellman
+
+  EC:
+    - ellipticcurve
+    - eckeypair
+    - ecgenparameterspec
+
+  DSA:
+    # Bare classical DSA only. ML-DSA is a SEPARATE entry below and its aliases
+    # are longer, so longest-substring resolution keeps them apart.
+    - digitalsignaturealgorithm
+
+  DH:
+    - diffiehellman
+    - dhparameter
+
+  # --- post-quantum (migration targets, NOT vulnerabilities) ---
+  ML-KEM:
+    - mlkem
+    - kyber
+    - crystalskyber
+    - fips203
+
+  ML-DSA:
+    - mldsa
+    - dilithium
+    - crystalsdilithium
+    - fips204
+
+  SLH-DSA:
+    - slhdsa
+    - sphincs
+    - sphincsplus
+    - fips205
+
+  FN-DSA:
+    - fndsa
+    - falcon
+
+  HAWK:
+    # NIST Additional Signatures Round 3 candidate (advanced 2026-05-14,
+    # NIST IR 8610). Distinct from the Hawk HTTP authentication scheme, which
+    # is NOT cryptographic inventory of this kind — see corpus guards.
+    - hawksign
+    - hawk-256
+    - hawk-512
+    - hawk-1024
+
+  # --- symmetric ---
+  AES:
+    - aes
+    - advancedencryptionstandard
+    - aesgcm
+    - aescbc
+    - aesecb
+    - aesctr
+    - rijndael
+
+  ChaCha20:
+    - chacha20
+    - chacha20poly1305
+    - xchacha20
+
+  3DES:
+    - tripledes
+    - desede
+    - 3des
+
+  DES:
+    - datencryptionstandard
+
+  RC4:
+    - arcfour
+    - arc4
+
+  Blowfish:
+    - blowfish
+
+  # --- hashes / MACs / KDFs ---
+  SHA-256:
+    - sha256
+    - sha2256
+  SHA-1:
+    - sha1
+  MD5:
+    - md5
+  HMAC:
+    - hmac
+    - hmacsha256
+  PBKDF2:
+    - pbkdf2
+    - pbkdf2withhmacsha256
+  bcrypt:
+    - bcrypt
+  scrypt:
+    - scrypt
+  Argon2:
+    - argon2
+    - argon2id
+
+  # --- protocols ---
+  TLS:
+    - tls
+    - ssl
+    - transportlayersecurity

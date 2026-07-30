@@ -1,0 +1,182 @@
+# CBOM Benchmark — ground truth
+#
+# SEED CORPUS (v0.1). This is intentionally small: it exists to prove the
+# harness runs end to end and to produce a first honest self-score. It is NOT
+# yet large enough for a publishable result, and any number derived from it
+# must say so. See spec/METHODOLOGY.md for the scoring rules and for the
+# corpus-design constraints this file must satisfy.
+#
+# Keyed on the cryptographic FACT, never on any tool's rule identifier.
+# Adding an asset is a data edit.
+#
+# `lines` is the inclusive extent of the fact. Matching allows +/-2 lines on
+# source surfaces (see METHODOLOGY.md "Matching").
+
+version: 1
+
+assets:
+
+  # ── java/PaymentCrypto.java ────────────────────────────────────────────
+  # Chosen because a payment service is the canonical PCI DSS scope, and
+  # because it contains symmetric assets — which 12.3.3 covers and which
+  # post-quantum-focused scanners generally do not.
+
+  - id: GT-0001
+    file: java/PaymentCrypto.java
+    lines: [27, 27]
+    surface: source-literal
+    algorithm: AES
+    primitive: block-cipher
+    key_size: 256
+    mode: GCM
+    purpose: data-at-rest
+    provenance: library-doc
+    notes: >
+      Cipher.getInstance("AES/GCM/NoPadding") protecting the PAN. Mode is
+      literal in the transform string. Key size is NOT literal here — it comes
+      from the key produced at line 34-35, so a tool that reports key_size on
+      this occurrence has resolved it across statements rather than read it.
+
+  - id: GT-0002
+    file: java/PaymentCrypto.java
+    lines: [34, 35]
+    surface: source-literal
+    algorithm: AES
+    primitive: block-cipher
+    key_size: 256
+    mode: null
+    purpose: key-generation
+    provenance: library-doc
+    notes: >
+      KeyGenerator.getInstance("AES") with an explicit kg.init(256). Key size
+      is literal. No mode exists at key-generation time, so `mode` is excluded
+      from this asset's denominator.
+
+  - id: GT-0003
+    file: java/PaymentCrypto.java
+    lines: [45, 45]
+    surface: source-literal
+    algorithm: AES
+    primitive: block-cipher
+    key_size: 256
+    mode: CBC
+    purpose: data-at-rest
+    provenance: library-doc
+    notes: >
+      Legacy CBC path for batch settlement. Present because real inventories
+      contain the thing nobody removed, and because distinguishing this from
+      the GCM asset above requires reading the mode, not just the algorithm.
+
+  - id: GT-0004
+    file: java/PaymentCrypto.java
+    lines: [52, 53]
+    surface: source-literal
+    algorithm: RSA
+    primitive: pke
+    key_size: 2048
+    mode: null
+    purpose: signature
+    provenance: library-doc
+    notes: >
+      KeyPairGenerator RSA with literal initialize(2048). Quantum-vulnerable.
+      Purpose is signature, established by the use at line 59 — NOT derivable
+      from the keygen call alone, which is the point.
+
+  - id: GT-0005
+    file: java/PaymentCrypto.java
+    lines: [59, 59]
+    surface: source-literal
+    algorithm: RSA
+    primitive: signature
+    key_size: null
+    mode: null
+    purpose: signature
+    provenance: library-doc
+    notes: >
+      Signature.getInstance("SHA256withRSA"). Composite name; a tool must
+      resolve it to RSA (signature) and may separately report SHA-256.
+
+  - id: GT-0006
+    file: java/PaymentCrypto.java
+    lines: [67, 67]
+    surface: source-literal
+    algorithm: SHA-256
+    primitive: hash
+    key_size: null
+    mode: null
+    purpose: integrity
+    provenance: library-doc
+    notes: MessageDigest SHA-256 for file integrity. Not a vulnerability.
+
+  # ── python/token_service.py ────────────────────────────────────────────
+
+  - id: GT-0007
+    file: python/token_service.py
+    lines: [17, 17]
+    surface: source-literal
+    algorithm: RSA
+    primitive: pke
+    key_size: 3072
+    mode: null
+    purpose: signature
+    provenance: library-doc
+    notes: >
+      rsa.generate_private_key with literal key_size=3072. The key size is a
+      keyword argument, which is a different extraction shape from Java's
+      positional initialize(2048).
+
+  - id: GT-0008
+    file: python/token_service.py
+    lines: [22, 22]
+    surface: source-literal
+    algorithm: EC
+    primitive: key-agree
+    key_size: P-256
+    mode: null
+    purpose: key-establishment
+    provenance: library-doc
+    notes: >
+      ec.generate_private_key(ec.SECP256R1()). Key size here is a CURVE, not a
+      bit count — a tool emitting "256" has arguably answered a different
+      question, though the alias table accepts both since P-256 and secp256r1
+      are the same curve.
+
+  - id: GT-0009
+    file: python/token_service.py
+    lines: [28, 28]
+    surface: source-literal
+    algorithm: AES
+    primitive: ae
+    key_size: null
+    mode: GCM
+    purpose: key-wrapping
+    provenance: library-doc
+    notes: >
+      AESGCM(kek). Mode is encoded in the CLASS NAME rather than a transform
+      string — a materially different extraction problem from GT-0001, and a
+      fair test of whether a tool reads modes or pattern-matches one format.
+
+  - id: GT-0010
+    file: python/token_service.py
+    lines: [34, 36]
+    surface: source-literal
+    algorithm: PBKDF2
+    primitive: kdf
+    key_size: 256
+    mode: null
+    purpose: key-derivation
+    provenance: library-doc
+    notes: >
+      PBKDF2HMAC with SHA-256 and length=32 bytes (256 bits). Key size
+      requires a unit conversion from the literal, which most tools will miss.
+
+# Files that contain NO scorable cryptographic asset. A finding on any of
+# these is a confirmed false positive.
+#
+# Guards are roughly half the value of this corpus. Precision is unmeasurable
+# without them, and in compliance evidence a false positive is the expensive
+# failure: it reaches an assessor who is not a cryptographer and becomes a
+# finding against their client.
+guards:
+  - guards/hawk_auth_client.js
+  - guards/naming_only.py

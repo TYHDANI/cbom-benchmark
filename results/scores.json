@@ -1,0 +1,156 @@
+[
+  {
+    "tool": "cipherm",
+    "ground_truth_total": 10,
+    "matched": 10,
+    "recall": 1.0,
+    "confirmed_false_positives": 2,
+    "precision_vs_guards": 0.8333,
+    "unadjudicated_findings": 0,
+    "duplicate_findings": 0,
+    "guard_files": 2,
+    "by_surface": {
+      "source-literal": {
+        "total": 10,
+        "matched": 10,
+        "recall": 1.0
+      }
+    },
+    "by_family": {
+      "asymmetric": {
+        "total": 4,
+        "matched": 4,
+        "recall": 1.0
+      },
+      "hash": {
+        "total": 1,
+        "matched": 1,
+        "recall": 1.0
+      },
+      "kdf": {
+        "total": 1,
+        "matched": 1,
+        "recall": 1.0
+      },
+      "symmetric": {
+        "total": 4,
+        "matched": 4,
+        "recall": 1.0
+      }
+    },
+    "fields": {
+      "algorithm": {
+        "tier": 1,
+        "applicable": 10,
+        "matched": 10,
+        "correct": 10,
+        "accuracy": 1.0
+      },
+      "purpose": {
+        "tier": 1,
+        "applicable": 10,
+        "matched": 10,
+        "correct": 0,
+        "accuracy": 0.0
+      },
+      "location": {
+        "tier": 1,
+        "applicable": 10,
+        "matched": 10,
+        "correct": 10,
+        "accuracy": 1.0
+      },
+      "key_size": {
+        "tier": 2,
+        "applicable": 7,
+        "matched": 7,
+        "correct": 4,
+        "accuracy": 0.5714
+      },
+      "mode": {
+        "tier": 2,
+        "applicable": 3,
+        "matched": 3,
+        "correct": 3,
+        "accuracy": 1.0
+      }
+    }
+  },
+  {
+    "tool": "cbomkit",
+    "ground_truth_total": 10,
+    "matched": 9,
+    "recall": 0.9,
+    "confirmed_false_positives": 0,
+    "precision_vs_guards": 1.0,
+    "unadjudicated_findings": 2,
+    "duplicate_findings": 0,
+    "guard_files": 2,
+    "by_surface": {
+      "source-literal": {
+        "total": 10,
+        "matched": 9,
+        "recall": 0.9
+      }
+    },
+    "by_family": {
+      "asymmetric": {
+        "total": 4,
+        "matched": 4,
+        "recall": 1.0
+      },
+      "hash": {
+        "total": 1,
+        "matched": 1,
+        "recall": 1.0
+      },
+      "kdf": {
+        "total": 1,
+        "matched": 1,
+        "recall": 1.0
+      },
+      "symmetric": {
+        "total": 4,
+        "matched": 3,
+        "recall": 0.75
+      }
+    },
+    "fields": {
+      "algorithm": {
+        "tier": 1,
+        "applicable": 10,
+        "matched": 9,
+        "correct": 9,
+        "accuracy": 1.0
+      },
+      "purpose": {
+        "tier": 1,
+        "applicable": 10,
+        "matched": 9,
+        "correct": 1,
+        "accuracy": 0.1111
+      },
+      "location": {
+        "tier": 1,
+        "applicable": 10,
+        "matched": 9,
+        "correct": 9,
+        "accuracy": 1.0
+      },
+      "key_size": {
+        "tier": 2,
+        "applicable": 7,
+        "matched": 7,
+        "correct": 5,
+        "accuracy": 0.7143
+      },
+      "mode": {
+        "tier": 2,
+        "applicable": 3,
+        "matched": 2,
+        "correct": 2,
+        "accuracy": 1.0
+      }
+    }
+  }
+]

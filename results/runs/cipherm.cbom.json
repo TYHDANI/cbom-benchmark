@@ -1,0 +1,1131 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:76961c85-554f-4c45-bb53-6336688f461d",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-07-30T17:15:46+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "cipherm-scan",
+          "version": "0.3.0",
+          "publisher": "CipherM"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "crypto-asset-root-0a622747aab3",
+      "name": "fixtures"
+    },
+    "properties": [
+      {
+        "name": "cipherm:files_scanned",
+        "value": "4"
+      },
+      {
+        "name": "cipherm:bytes_scanned",
+        "value": "6402"
+      },
+      {
+        "name": "cipherm:rules_loaded",
+        "value": "167"
+      },
+      {
+        "name": "cipherm:findings_total",
+        "value": "12"
+      },
+      {
+        "name": "cipherm:findings_suppressed",
+        "value": "0"
+      },
+      {
+        "name": "cipherm:readiness_assessed",
+        "value": "true"
+      },
+      {
+        "name": "cipherm:readiness_score",
+        "value": "56"
+      },
+      {
+        "name": "cipherm:readiness_grade",
+        "value": "C"
+      },
+      {
+        "name": "cipherm:readiness_band",
+        "value": "Migration Needed"
+      },
+      {
+        "name": "cipherm:readiness_verdict",
+        "value": "Migration Needed"
+      },
+      {
+        "name": "cipherm:agility_assessed",
+        "value": "true"
+      },
+      {
+        "name": "cipherm:agility_score",
+        "value": "43"
+      },
+      {
+        "name": "cipherm:agility_grade",
+        "value": "D"
+      },
+      {
+        "name": "cipherm:agility_band",
+        "value": "At Risk"
+      },
+      {
+        "name": "cipherm:agility_dim_algorithm_posture",
+        "value": "0"
+      },
+      {
+        "name": "cipherm:agility_dim_decoupling",
+        "value": "100"
+      },
+      {
+        "name": "cipherm:agility_dim_legacy_lock_in",
+        "value": "50"
+      },
+      {
+        "name": "cipherm:agility_dim_pqc_toolchain",
+        "value": "0"
+      },
+      {
+        "name": "cipherm:agility_dim_hygiene",
+        "value": "83"
+      },
+      {
+        "name": "cipherm:fips_modules_detected",
+        "value": "0"
+      },
+      {
+        "name": "cipherm:fips_sunset_risk",
+        "value": "false"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-asset-PQC-ECC-PY-001-fbe9fea52445",
+      "name": "ECC key generation (Python cryptography)",
+      "description": "Elliptic curve key generation. Vulnerable to Shor's; migrate to ML-DSA (signatures) or ML-KEM (KEM).",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0,
+          "curve": "SECP256R1"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "python/token_service.py",
+            "line": 22,
+            "offset": 12,
+            "additionalContext": "return ec.generate_private_key(ec.SECP256R1())"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cipherm:domain",
+          "value": "cryptography"
+        },
+        {
+          "name": "cipherm:rule_id",
+          "value": "PQC-ECC-PY-001"
+        },
+        {
+          "name": "cipherm:primitive",
+          "value": "signature"
+        },
+        {
+          "name": "cipherm:crypto_functions",
+          "value": "keygen"
+        },
+        {
+          "name": "cipherm:severity",
+          "value": "high"
+        },
+        {
+          "name": "cipherm:crypto_family",
+          "value": "ecc"
+        },
+        {
+          "name": "cipherm:nist_migration",
+          "value": "ml-dsa-or-ml-kem"
+        },
+        {
+          "name": "cipherm:confidence",
+          "value": "high"
+        },
+        {
+          "name": "cipherm:quantum_vulnerable",
+          "value": "true"
+        },
+        {
+          "name": "cipherm:path_kind",
+          "value": "production"
+        },
+        {
+          "name": "cipherm:context",
+          "value": "     19  \n     20  def new_session_keypair():\n     21      \"\"\"Ephemeral key agreement for the session channel.\"\"\"\n>    22  return ec.generate_private_key(ec.SECP256R1())\n     23  \n     24  \n     25  def wrap_session_key(session_key: bytes, kek: bytes) -> bytes:"
+        },
+        {
+          "name": "cipherm:observed_curve",
+          "value": "SECP256R1"
+        },
+        {
+          "name": "cipherm:cwe",
+          "value": "CWE-327"
+        },
+        {
+          "name": "cipherm:cnsa2_status",
+          "value": "non-compliant"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-asset-PQC-RSA-PY-001-f7429bbd2598",
+      "name": "RSA key generation (Python cryptography)",
+      "description": "RSA private key generation using the cryptography library. Vulnerable to Shor's algorithm; migrate to ML-KEM for KEM, ML-DSA for signatures.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "3072"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "python/token_service.py",
+            "line": 17,
+            "offset": 12,
+            "additionalContext": "return rsa.generate_private_key(public_exponent=65537, key_size=3072)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cipherm:domain",
+          "value": "cryptography"
+        },
+        {
+          "name": "cipherm:rule_id",
+          "value": "PQC-RSA-PY-001"
+        },
+        {
+          "name": "cipherm:primitive",
+          "value": "pke"
+        },
+        {
+          "name": "cipherm:crypto_functions",
+          "value": "keygen"
+        },
+        {
+          "name": "cipherm:severity",
+          "value": "high"
+        },
+        {
+          "name": "cipherm:crypto_family",
+          "value": "rsa"
+        },
+        {
+          "name": "cipherm:nist_migration",
+          "value": "ml-kem-or-ml-dsa"
+        },
+        {
+          "name": "cipherm:confidence",
+          "value": "high"
+        },
+        {
+          "name": "cipherm:quantum_vulnerable",
+          "value": "true"
+        },
+        {
+          "name": "cipherm:path_kind",
+          "value": "production"
+        },
+        {
+          "name": "cipherm:context",
+          "value": "     14  \n     15  def new_token_signing_key():\n     16      \"\"\"Signing key for issued access tokens.\"\"\"\n>    17  return rsa.generate_private_key(public_exponent=65537, key_size=3072)\n     18  \n     19  \n     20  def new_session_keypair():"
+        },
+        {
+          "name": "cipherm:observed_key_size",
+          "value": "3072"
+        },
+        {
+          "name": "cipherm:cwe",
+          "value": "CWE-327"
+        },
+        {
+          "name": "cipherm:cnsa2_status",
+          "value": "non-compliant"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-asset-SYM-AES-PY-AEAD-23f0716628d1",
+      "name": "AES authenticated encryption, one-shot AEAD (pyca/cryptography)",
+      "description": "An authenticated-encryption construction where the mode is encoded in the class name rather than a separate mode object. Recorded for inventory; these are the recommended constructions, not findings.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "other"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1,
+          "mode": "gcm"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "python/token_service.py",
+            "line": 28,
+            "offset": 12,
+            "additionalContext": "aead = AESGCM(kek)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cipherm:domain",
+          "value": "cryptography"
+        },
+        {
+          "name": "cipherm:rule_id",
+          "value": "SYM-AES-PY-AEAD"
+        },
+        {
+          "name": "cipherm:primitive",
+          "value": "ae"
+        },
+        {
+          "name": "cipherm:crypto_functions",
+          "value": "other"
+        },
+        {
+          "name": "cipherm:severity",
+          "value": "info"
+        },
+        {
+          "name": "cipherm:crypto_family",
+          "value": "symmetric"
+        },
+        {
+          "name": "cipherm:nist_migration",
+          "value": "none"
+        },
+        {
+          "name": "cipherm:confidence",
+          "value": "high"
+        },
+        {
+          "name": "cipherm:quantum_vulnerable",
+          "value": "false"
+        },
+        {
+          "name": "cipherm:path_kind",
+          "value": "production"
+        },
+        {
+          "name": "cipherm:context",
+          "value": "     25  def wrap_session_key(session_key: bytes, kek: bytes) -> bytes:\n     26      \"\"\"Wraps the session key for storage.\"\"\"\n     27      nonce = os.urandom(12)\n>    28  aead = AESGCM(kek)\n     29      return nonce + aead.encrypt(nonce, session_key, None)\n     30  \n     31  "
+        },
+        {
+          "name": "cipherm:observed_mode",
+          "value": "GCM"
+        },
+        {
+          "name": "cipherm:cwe",
+          "value": "CWE-327"
+        },
+        {
+          "name": "cipherm:cnsa2_status",
+          "value": "parameter-dependent"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-asset-SYM-PBKDF2-PY-7c2cf4d43a32",
+      "name": "PBKDF2 key derivation (Python)",
+      "description": "PBKDF2 password-based key derivation. Confirm the iteration count meets current guidance; the derived length is captured where literal.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "other"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "python/token_service.py",
+            "line": 34,
+            "offset": 11,
+            "additionalContext": "kdf = PBKDF2HMAC("
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cipherm:domain",
+          "value": "cryptography"
+        },
+        {
+          "name": "cipherm:rule_id",
+          "value": "SYM-PBKDF2-PY"
+        },
+        {
+          "name": "cipherm:primitive",
+          "value": "kdf"
+        },
+        {
+          "name": "cipherm:crypto_functions",
+          "value": "other"
+        },
+        {
+          "name": "cipherm:severity",
+          "value": "info"
+        },
+        {
+          "name": "cipherm:crypto_family",
+          "value": "kdf"
+        },
+        {
+          "name": "cipherm:nist_migration",
+          "value": "none"
+        },
+        {
+          "name": "cipherm:confidence",
+          "value": "high"
+        },
+        {
+          "name": "cipherm:quantum_vulnerable",
+          "value": "false"
+        },
+        {
+          "name": "cipherm:path_kind",
+          "value": "production"
+        },
+        {
+          "name": "cipherm:context",
+          "value": "     31  \n     32  def derive_kek(password: bytes, salt: bytes) -> bytes:\n     33      \"\"\"Derives the key-encryption key from the operator passphrase.\"\"\"\n>    34  kdf = PBKDF2HMAC(\n     35          algorithm=hashes.SHA256(),\n     36          length=32,\n     37          salt=salt,"
+        },
+        {
+          "name": "cipherm:cwe",
+          "value": "CWE-916"
+        },
+        {
+          "name": "cipherm:cnsa2_status",
+          "value": "not-approved"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-asset-PQC-RSA-JAVA-001-6a5baa6ef0b7",
+      "name": "RSA key generation (JCA)",
+      "description": "KeyPairGenerator.getInstance(\"RSA\"). Quantum-vulnerable.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "2048"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "java/PaymentCrypto.java",
+            "line": 52,
+            "offset": 32,
+            "additionalContext": "KeyPairGenerator kpg = KeyPairGenerator.getInstance(\"RSA\");"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cipherm:domain",
+          "value": "cryptography"
+        },
+        {
+          "name": "cipherm:rule_id",
+          "value": "PQC-RSA-JAVA-001"
+        },
+        {
+          "name": "cipherm:primitive",
+          "value": "pke"
+        },
+        {
+          "name": "cipherm:crypto_functions",
+          "value": "keygen"
+        },
+        {
+          "name": "cipherm:severity",
+          "value": "high"
+        },
+        {
+          "name": "cipherm:crypto_family",
+          "value": "rsa"
+        },
+        {
+          "name": "cipherm:nist_migration",
+          "value": "ml-kem-or-ml-dsa"
+        },
+        {
+          "name": "cipherm:confidence",
+          "value": "high"
+        },
+        {
+          "name": "cipherm:quantum_vulnerable",
+          "value": "true"
+        },
+        {
+          "name": "cipherm:path_kind",
+          "value": "production"
+        },
+        {
+          "name": "cipherm:context",
+          "value": "     49  \n     50      /** Signing key for outbound settlement messages. */\n     51      public KeyPair newSigningKeyPair() throws Exception {\n>    52  KeyPairGenerator kpg = KeyPairGenerator.getInstance(\"RSA\");\n     53          kpg.initialize(2048);\n     54          return kpg.generateKeyPair();\n     55      }"
+        },
+        {
+          "name": "cipherm:observed_key_size",
+          "value": "2048"
+        },
+        {
+          "name": "cipherm:cwe",
+          "value": "CWE-327"
+        },
+        {
+          "name": "cipherm:cnsa2_status",
+          "value": "non-compliant"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-asset-SYM-AES-JAVA-TRANSFORM-74c854411979",
+      "name": "AES cipher with explicit mode (JCA)",
+      "description": "Cipher.getInstance with an AES transform string. The mode is read from the transform and recorded in the inventory. AES itself is not quantum-broken; Grover halves the effective key length, so AES-256 is the migration target and AES-128 protecting long-lived data is worth review.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "other"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1,
+          "mode": "gcm"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "java/PaymentCrypto.java",
+            "line": 27,
+            "offset": 25,
+            "additionalContext": "Cipher cipher = Cipher.getInstance(\"AES/GCM/NoPadding\");"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cipherm:domain",
+          "value": "cryptography"
+        },
+        {
+          "name": "cipherm:rule_id",
+          "value": "SYM-AES-JAVA-TRANSFORM"
+        },
+        {
+          "name": "cipherm:primitive",
+          "value": "block-cipher"
+        },
+        {
+          "name": "cipherm:crypto_functions",
+          "value": "other"
+        },
+        {
+          "name": "cipherm:severity",
+          "value": "info"
+        },
+        {
+          "name": "cipherm:crypto_family",
+          "value": "symmetric"
+        },
+        {
+          "name": "cipherm:nist_migration",
+          "value": "none-aes256-is-the-target"
+        },
+        {
+          "name": "cipherm:confidence",
+          "value": "high"
+        },
+        {
+          "name": "cipherm:quantum_vulnerable",
+          "value": "false"
+        },
+        {
+          "name": "cipherm:path_kind",
+          "value": "production"
+        },
+        {
+          "name": "cipherm:context",
+          "value": "     24      public byte[] encryptPan(byte[] pan, SecretKey key) throws Exception {\n     25          byte[] iv = new byte[12];\n     26          RANDOM.nextBytes(iv);\n>    27  Cipher cipher = Cipher.getInstance(\"AES/GCM/NoPadding\");\n     28          cipher.init(Cipher.ENCRYPT_MODE, key, new GCMParameterSpec(128, iv));\n     29          return cipher.doFinal(pan);\n     30      }"
+        },
+        {
+          "name": "cipherm:observed_mode",
+          "value": "GCM"
+        },
+        {
+          "name": "cipherm:cwe",
+          "value": "CWE-327"
+        },
+        {
+          "name": "cipherm:cnsa2_status",
+          "value": "parameter-dependent"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-asset-SYM-AES-JAVA-TRANSFORM-bf894b306fdf",
+      "name": "AES cipher with explicit mode (JCA)",
+      "description": "Cipher.getInstance with an AES transform string. The mode is read from the transform and recorded in the inventory. AES itself is not quantum-broken; Grover halves the effective key length, so AES-256 is the migration target and AES-128 protecting long-lived data is worth review.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "other"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1,
+          "mode": "cbc"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "java/PaymentCrypto.java",
+            "line": 45,
+            "offset": 25,
+            "additionalContext": "Cipher cipher = Cipher.getInstance(\"AES/CBC/PKCS5Padding\");"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cipherm:domain",
+          "value": "cryptography"
+        },
+        {
+          "name": "cipherm:rule_id",
+          "value": "SYM-AES-JAVA-TRANSFORM"
+        },
+        {
+          "name": "cipherm:primitive",
+          "value": "block-cipher"
+        },
+        {
+          "name": "cipherm:crypto_functions",
+          "value": "other"
+        },
+        {
+          "name": "cipherm:severity",
+          "value": "info"
+        },
+        {
+          "name": "cipherm:crypto_family",
+          "value": "symmetric"
+        },
+        {
+          "name": "cipherm:nist_migration",
+          "value": "none-aes256-is-the-target"
+        },
+        {
+          "name": "cipherm:confidence",
+          "value": "high"
+        },
+        {
+          "name": "cipherm:quantum_vulnerable",
+          "value": "false"
+        },
+        {
+          "name": "cipherm:path_kind",
+          "value": "production"
+        },
+        {
+          "name": "cipherm:context",
+          "value": "     42       * asset a 12.3.3 inventory is supposed to surface.\n     43       */\n     44      public byte[] encryptLegacyBatch(byte[] batch, SecretKey key) throws Exception {\n>    45  Cipher cipher = Cipher.getInstance(\"AES/CBC/PKCS5Padding\");\n     46          cipher.init(Cipher.ENCRYPT_MODE, key);\n     47          return cipher.doFinal(batch);\n     48      }"
+        },
+        {
+          "name": "cipherm:observed_mode",
+          "value": "CBC"
+        },
+        {
+          "name": "cipherm:cwe",
+          "value": "CWE-327"
+        },
+        {
+          "name": "cipherm:cnsa2_status",
+          "value": "parameter-dependent"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-asset-SYM-AES-KEYGEN-JAVA-e758b70bad24",
+      "name": "AES key generation with explicit key size (JCA)",
+      "description": "KeyGenerator for AES followed by an explicit init(bits). The key size is read from the source and recorded \u2014 PCI DSS 3.6.1.1 asks for key strength, and a security-strength estimate derived from the algorithm name is not an answer to that question.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "other"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1,
+          "parameterSetIdentifier": "256"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "java/PaymentCrypto.java",
+            "line": 34,
+            "offset": 27,
+            "additionalContext": "KeyGenerator kg = KeyGenerator.getInstance(\"AES\");"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cipherm:domain",
+          "value": "cryptography"
+        },
+        {
+          "name": "cipherm:rule_id",
+          "value": "SYM-AES-KEYGEN-JAVA"
+        },
+        {
+          "name": "cipherm:primitive",
+          "value": "block-cipher"
+        },
+        {
+          "name": "cipherm:crypto_functions",
+          "value": "other"
+        },
+        {
+          "name": "cipherm:severity",
+          "value": "info"
+        },
+        {
+          "name": "cipherm:crypto_family",
+          "value": "symmetric"
+        },
+        {
+          "name": "cipherm:nist_migration",
+          "value": "none-aes256-is-the-target"
+        },
+        {
+          "name": "cipherm:confidence",
+          "value": "high"
+        },
+        {
+          "name": "cipherm:quantum_vulnerable",
+          "value": "false"
+        },
+        {
+          "name": "cipherm:path_kind",
+          "value": "production"
+        },
+        {
+          "name": "cipherm:context",
+          "value": "     31  \n     32      /** Data-encryption key for the PAN store. */\n     33      public SecretKey newDataKey() throws Exception {\n>    34  KeyGenerator kg = KeyGenerator.getInstance(\"AES\");\n     35          kg.init(256);\n     36          return kg.generateKey();\n     37      }"
+        },
+        {
+          "name": "cipherm:observed_key_size",
+          "value": "256"
+        },
+        {
+          "name": "cipherm:cwe",
+          "value": "CWE-326"
+        },
+        {
+          "name": "cipherm:cnsa2_status",
+          "value": "parameter-dependent"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-asset-SYM-DIGEST-JAVA-1388606ed2ae",
+      "name": "SHA-256 \u2014 Message digest algorithm (JCA)",
+      "description": "A MessageDigest instance. Recorded for inventory completeness \u2014 PCI DSS 12.3.3 asks for all cryptographic algorithms in use, not only the weak ones, and an assessor cannot confirm integrity controls from an inventory that omits every hash. The algorithm name is read from the call.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "java/PaymentCrypto.java",
+            "line": 67,
+            "offset": 28,
+            "additionalContext": "MessageDigest md = MessageDigest.getInstance(\"SHA-256\");"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cipherm:domain",
+          "value": "cryptography"
+        },
+        {
+          "name": "cipherm:rule_id",
+          "value": "SYM-DIGEST-JAVA"
+        },
+        {
+          "name": "cipherm:primitive",
+          "value": "hash"
+        },
+        {
+          "name": "cipherm:crypto_functions",
+          "value": "digest"
+        },
+        {
+          "name": "cipherm:severity",
+          "value": "info"
+        },
+        {
+          "name": "cipherm:crypto_family",
+          "value": "hash"
+        },
+        {
+          "name": "cipherm:nist_migration",
+          "value": "none"
+        },
+        {
+          "name": "cipherm:confidence",
+          "value": "high"
+        },
+        {
+          "name": "cipherm:quantum_vulnerable",
+          "value": "false"
+        },
+        {
+          "name": "cipherm:path_kind",
+          "value": "production"
+        },
+        {
+          "name": "cipherm:context",
+          "value": "     64  \n     65      /** Integrity check on the settlement file. */\n     66      public byte[] fileDigest(byte[] contents) throws Exception {\n>    67  MessageDigest md = MessageDigest.getInstance(\"SHA-256\");\n     68          return md.digest(contents);\n     69      }\n     70  }"
+        },
+        {
+          "name": "cipherm:observed_algorithm",
+          "value": "SHA-256"
+        },
+        {
+          "name": "cipherm:cwe",
+          "value": "CWE-328"
+        },
+        {
+          "name": "cipherm:cnsa2_status",
+          "value": "non-compliant"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-asset-SYM-SIGALG-JAVA-ea9d125ca588",
+      "name": "SHA256withRSA \u2014 Signature algorithm (JCA)",
+      "description": "A Signature instance naming a composite hash-and-sign algorithm. The signing algorithm determines quantum exposure: anything ending in RSA, DSA or ECDSA is Shor-vulnerable and belongs in the migration plan.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "other"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 1
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "java/PaymentCrypto.java",
+            "line": 59,
+            "offset": 25,
+            "additionalContext": "Signature sig = Signature.getInstance(\"SHA256withRSA\");"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cipherm:domain",
+          "value": "cryptography"
+        },
+        {
+          "name": "cipherm:rule_id",
+          "value": "SYM-SIGALG-JAVA"
+        },
+        {
+          "name": "cipherm:primitive",
+          "value": "signature"
+        },
+        {
+          "name": "cipherm:crypto_functions",
+          "value": "other"
+        },
+        {
+          "name": "cipherm:severity",
+          "value": "info"
+        },
+        {
+          "name": "cipherm:crypto_family",
+          "value": "symmetric"
+        },
+        {
+          "name": "cipherm:nist_migration",
+          "value": "evaluate"
+        },
+        {
+          "name": "cipherm:confidence",
+          "value": "high"
+        },
+        {
+          "name": "cipherm:quantum_vulnerable",
+          "value": "false"
+        },
+        {
+          "name": "cipherm:path_kind",
+          "value": "production"
+        },
+        {
+          "name": "cipherm:context",
+          "value": "     56  \n     57      /** Signs a settlement message for the acquirer. */\n     58      public byte[] signSettlement(byte[] message, KeyPair kp) throws Exception {\n>    59  Signature sig = Signature.getInstance(\"SHA256withRSA\");\n     60          sig.initSign(kp.getPrivate());\n     61          sig.update(message);\n     62          return sig.sign();"
+        },
+        {
+          "name": "cipherm:observed_algorithm",
+          "value": "SHA256withRSA"
+        },
+        {
+          "name": "cipherm:cwe",
+          "value": "CWE-327"
+        },
+        {
+          "name": "cipherm:cnsa2_status",
+          "value": "parameter-dependent"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-asset-PQC-KEY-PKCS12-fffea6155dd3",
+      "name": "PKCS#12 / PFX keystore reference",
+      "description": "PKCS#12 keystore \u2014 likely contains classical RSA/EC keys.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "other"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "guards/naming_only.py",
+            "line": 18,
+            "offset": 29,
+            "additionalContext": "The legacy keystore format (.p12) was retired in 2023. Export a .jks instead;"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cipherm:domain",
+          "value": "cryptography"
+        },
+        {
+          "name": "cipherm:rule_id",
+          "value": "PQC-KEY-PKCS12"
+        },
+        {
+          "name": "cipherm:primitive",
+          "value": "pke"
+        },
+        {
+          "name": "cipherm:crypto_functions",
+          "value": "other"
+        },
+        {
+          "name": "cipherm:severity",
+          "value": "medium"
+        },
+        {
+          "name": "cipherm:crypto_family",
+          "value": "keystore"
+        },
+        {
+          "name": "cipherm:nist_migration",
+          "value": "ml-kem-or-ml-dsa"
+        },
+        {
+          "name": "cipherm:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "cipherm:quantum_vulnerable",
+          "value": "true"
+        },
+        {
+          "name": "cipherm:path_kind",
+          "value": "production"
+        },
+        {
+          "name": "cipherm:context",
+          "value": "     15  \n     16  # Documentation strings referencing file extensions in prose.\n     17  HELP_TEXT = \"\"\"\n>    18  The legacy keystore format (.p12) was retired in 2023. Export a .jks instead;\n     19  support for .p12 bundles was removed from the loader in release 4.2.\n     20  \"\"\"\n     21  "
+        },
+        {
+          "name": "cipherm:cnsa2_status",
+          "value": "non-compliant"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-asset-PQC-KEY-PKCS12-249c61311f05",
+      "name": "PKCS#12 / PFX keystore reference",
+      "description": "PKCS#12 keystore \u2014 likely contains classical RSA/EC keys.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "other"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "guards/naming_only.py",
+            "line": 19,
+            "offset": 13,
+            "additionalContext": "support for .p12 bundles was removed from the loader in release 4.2."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "cipherm:domain",
+          "value": "cryptography"
+        },
+        {
+          "name": "cipherm:rule_id",
+          "value": "PQC-KEY-PKCS12"
+        },
+        {
+          "name": "cipherm:primitive",
+          "value": "pke"
+        },
+        {
+          "name": "cipherm:crypto_functions",
+          "value": "other"
+        },
+        {
+          "name": "cipherm:severity",
+          "value": "medium"
+        },
+        {
+          "name": "cipherm:crypto_family",
+          "value": "keystore"
+        },
+        {
+          "name": "cipherm:nist_migration",
+          "value": "ml-kem-or-ml-dsa"
+        },
+        {
+          "name": "cipherm:confidence",
+          "value": "medium"
+        },
+        {
+          "name": "cipherm:quantum_vulnerable",
+          "value": "true"
+        },
+        {
+          "name": "cipherm:path_kind",
+          "value": "production"
+        },
+        {
+          "name": "cipherm:context",
+          "value": "     16  # Documentation strings referencing file extensions in prose.\n     17  HELP_TEXT = \"\"\"\n     18  The legacy keystore format (.p12) was retired in 2023. Export a .jks instead;\n>    19  support for .p12 bundles was removed from the loader in release 4.2.\n     20  \"\"\"\n     21  \n     22  # A class whose name references crypto but which performs none."
+        },
+        {
+          "name": "cipherm:cnsa2_status",
+          "value": "non-compliant"
+        }
+      ]
+    }
+  ]
+}
